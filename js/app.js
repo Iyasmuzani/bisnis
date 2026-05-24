@@ -108,27 +108,48 @@
         if (brand) {
             brand.addEventListener('click', () => navigateTo('home'));
         }
+
+        // Setup scroll spy
+        setupScrollSpy();
     }
 
     function navigateTo(sectionId) {
-        // Hide all sections
-        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-        
-        // Show target section
         const target = document.getElementById(sectionId);
         if (target) {
-            target.classList.add('active');
             currentSection = sectionId;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        // Update nav links
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.classList.toggle('active', link.dataset.section === sectionId);
-        });
+        // Update nav links immediately
+        updateActiveNav(sectionId);
 
         // Update URL hash
         history.pushState(null, '', `#${sectionId}`);
+    }
+
+    function updateActiveNav(sectionId) {
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.toggle('active', link.dataset.section === sectionId);
+        });
+    }
+
+    function setupScrollSpy() {
+        const sectionElements = sections.map(id => document.getElementById(id)).filter(Boolean);
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    currentSection = id;
+                    updateActiveNav(id);
+                }
+            });
+        }, {
+            rootMargin: '-20% 0px -70% 0px',
+            threshold: 0
+        });
+
+        sectionElements.forEach(section => observer.observe(section));
     }
 
     // ========================================

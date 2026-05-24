@@ -317,11 +317,11 @@ body {
     padding: var(--section-padding) 32px;
     max-width: var(--container-max);
     margin: 0 auto;
-    display: none;
+    scroll-margin-top: var(--nav-height);
 }
 
-.section.active {
-    display: block;
+.section.active .module-header,
+.section.active .module-body {
     animation: fadeInSection 0.5s ease;
 }
 
@@ -341,10 +341,6 @@ body {
     text-align: center;
     padding-top: 120px;
     min-height: auto;
-}
-
-.hero-section.active {
-    display: flex;
 }
 
 .hero-content {
